@@ -4,12 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SubTick subscription tracker</title>
-<meta name="claude:search" content="Product website for SubTick, an Android subscription tracker. Visitors see each feature illustrated, switch sample subscriptions on and off to see monthly, yearly and daily cost, compare Free and Premium, and read common questions. The first screen plays a four-step animated phone demo that can be paused. Bright yellow, coral, lilac and sky colour bands. An app landing page or launch page.">
+<meta name="claude:search" content="Product website for SubTick, an Android subscription tracker. Visitors see each feature illustrated, switch sample subscriptions on and off to see monthly, yearly and daily cost, compare Free and Premium, and read common questions. A guess-your-spend game compares a visitor's guess with what they really pay and makes a shareable picture. The first screen plays a four-step animated phone demo that can be paused. Bright yellow, coral, lilac and sky colour bands. An app landing page or launch page.">
 <meta name="description" content="SubTick keeps every subscription in one place on Android, reminds you before each renewal, and shows what they cost per month and per year.">
 <meta name="theme-color" content="#FFD63D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SubTick: smart subscription tracker for Android">
 <meta property="og:description" content="See every subscription in one place and get reminded before it renews.">
+<meta property="og:url" content="https://sivaprasad5317.github.io/subtick/">
+<meta property="og:site_name" content="SubTick">
+<meta property="og:image" content="https://sivaprasad5317.github.io/subtick/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SubTick, a subscription tracker for Android, showing a monthly total and upcoming renewals on a phone">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2316161A'/%3E%3Cpath d='M11 21l6.500 6.500L30 14' fill='none' stroke='%23FFD63D' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,6 +134,34 @@ footer{background:var(--ink);color:#fff;padding:36px max(5vw,18px)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 
+/* guess game */
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:start}
+.sheet{background:#fff;border-radius:32px;padding:clamp(20px,3vw,34px);display:grid;gap:30px}
+.sheet h3{margin-bottom:12px}
+.money{display:flex;gap:10px;flex-wrap:wrap}
+.game input,.game select{font:600 17px Figtree,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;height:50px;padding:0 13px;width:100%}
+.game input:focus,.game select:focus{border-color:var(--ink)}
+.money select{width:82px}.money input{flex:1;max-width:220px;font:800 24px Gabarito,sans-serif}
+.pick{display:flex;flex-wrap:wrap;gap:9px}
+.pick button{font:600 16px Figtree,sans-serif;color:var(--ink);background:#f0f0f5;border:0;border-radius:13px;min-height:44px;padding:0 15px;cursor:pointer}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
+.mine{display:grid;gap:10px;margin-top:16px}
+.mine:empty{display:none}
+.mine div{display:grid;grid-template-columns:minmax(0,1fr) 110px 142px;gap:9px;align-items:center;font-weight:600}
+.game .cta{border:0;cursor:pointer;font-family:inherit}
+.game .cta:hover{background:#34343c}
+#gerr{font-weight:600;color:#b3261e}#gerr:empty{display:none}
+.res{background:var(--sun);border-radius:32px;padding:clamp(20px,3vw,34px);display:grid;gap:22px;position:sticky;top:92px}
+.res h3{font-size:clamp(28px,3.2vw,38px);font-weight:800;line-height:1.08}
+.res .b{display:grid;gap:14px}
+.res .b div{display:grid;gap:5px;font-weight:700}
+.res .b span{display:flex;justify-content:space-between}
+.res .b i{height:42px;border-radius:12px;background:var(--ink);min-width:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.res .b div:first-child i{background:#fff}
+.res img{width:100%;max-width:300px;border:8px solid #fff;border-radius:22px;display:block}
+.res .acts{display:grid;gap:14px}
+[hidden]{display:none!important}
+
 /* phone demo */
 .hero .stage{height:570px}
 .scene{position:absolute;inset:0;padding:46px 18px 18px;background:#fff;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .35s,transform .35s,visibility .35s}
@@ -170,7 +206,9 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 @media(max-width:480px){nav .cta{font-size:14px;padding:10px 13px}.logo{font-size:22px}.picks,.p .ticks{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.phone{width:290px}.t1{left:-6px;width:236px}.stage>svg{width:680px}}
 @media(max-width:820px){.hero .stage{height:510px}}
 @media(max-width:600px){.stage .t1{left:-14px;top:236px;width:312px;font-size:16px;padding:15px}.how ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.how button{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.scene,.stage .t1,#ups .row:first-child{transition:none}.tap::after{animation:none}}
+@media(max-width:960px){.game{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:480px){.mine div{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.mine div label{grid-column:1/-1}.mine div+div{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.res .b i{transition:none}.scene,.stage .t1,#ups .row:first-child{transition:none}.tap::after{animation:none}}
 @media(prefers-reduced-motion:no-preference){.t1{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:rotate(-3deg) translateY(-10px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -228,6 +266,22 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 <div class="how" role="group" aria-label="How SubTick works"><div class="in"><button id="pp" aria-label="Pause demo"></button><ol id="steps"></ol></div></div></header>
 
 <main>
+<section class="band" id="guess" style="background:#FFB3DA"><div class="in">
+<div class="copy"><h2>Guess what you spend on subscriptions</h2>
+<p>Make a guess, add what you really pay, and see how close you were. Nothing you enter leaves this page.</p></div>
+<div class="game">
+<form class="sheet" id="gf" novalidate>
+<div><h3><label for="gg">What do you think you pay every month?</label></h3><div class="money"><select id="gc" aria-label="Currency"><option>₹</option><option>$</option><option>€</option><option>£</option></select><input id="gg" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
+<div><h3>Which of these do you have?</h3><div class="pick" id="gp"></div><div class="mine" id="gm"></div></div>
+<p id="gerr" role="alert"></p>
+<button class="cta" type="submit">Show me the real total</button></form>
+<div class="res" id="gr" tabindex="-1">
+<div id="gw"><h3>Your guess is up against the truth</h3><p style="margin-top:14px">Yearly plans are the easy ones to forget. Fill in the form and your result appears here.</p></div>
+<div id="gd" hidden style="display:grid;gap:22px"><div aria-live="polite"><h3 id="gh"></h3><p id="gy" style="margin-top:12px"></p></div>
+<div class="b"><div><span><b>You guessed</b><b id="g1"></b></span><i id="w1"></i></div><div><span><b>You pay</b><b id="g2"></b></span><i id="w2"></i></div></div>
+<div class="acts"><img id="gi" alt="Your result as a picture you can share"><button class="cta" type="button" id="gs">Share my result</button><p class="note" id="gn">The picture shows your guess and your total, so share it only if you’re happy for people to see them.</p></div></div>
+</div></div></div></section>
+
 <section class="band" id="features"><div class="in">
 <div class="copy"><h2>Weekly, monthly, yearly: one honest total</h2>
 <p>SubTick turns every billing cycle into a monthly figure, so a yearly plan and a weekly one can be compared. Tap to switch these samples on and off.</p></div>
@@ -387,6 +441,61 @@ $('grid').innerHTML = [
   ['save','Backup and restore','Save a full copy wherever you like and bring it back later.',1],
   ['file','Export your data','Share your list as a CSV spreadsheet or plain text.',1]
 ].map(([i,h,t,p]) => `<div><i class="ic">${ico(i)}</i><h3>${h}${p?' <span class="tag">Premium</span>':''}</h3><p>${t}</p></div>`).join('');
+
+// Guess game
+const have = [];
+const every = [['a month',12],['a year',1],['a quarter',4],['a week',52]];
+const cash = n => $('gc').value + Math.round(n).toLocaleString($('gc').value === '₹' ? 'en-IN' : 'en-US');
+let shown = false, pic = null, turn = 0;
+$('gp').innerHTML = ['Movies and TV','Music','Mobile plan','Cloud storage','Gym','Shopping membership','Food delivery pass','Games','News','Software','Learning','Something else']
+  .map((n, i) => `<button type="button" id="k${i}" aria-pressed="false">${n}</button>`).join('');
+[...$('gp').children].forEach((b, i) => b.onclick = () => {
+  const add = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', add);
+  if (add) { have.push(i); $('gm').insertAdjacentHTML('beforeend', `<div id="r${i}"><label for="v${i}">${b.textContent}</label><input id="v${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="Price"><select id="e${i}" aria-label="${b.textContent}: how often">${every.map(e => `<option value="${e[1]}">${e[0]}</option>`).join('')}</select></div>`); $('v'+i).focus() }
+  else { have.splice(have.indexOf(i), 1); $('r'+i).remove() }
+  if (shown) reveal();
+});
+const hide = () => { shown = false; pic = null; turn++; $('gd').hidden = true; $('gw').hidden = false };
+const reveal = () => {
+  const guess = parseFloat($('gg').value), paid = have.map(i => [parseFloat($('v'+i).value), +$('e'+i).value]);
+  const err = !(guess >= 0) ? 'Type your guess first.' : !have.length ? 'Tap at least one subscription you have.' : paid.some(x => !(x[0] > 0)) ? 'Add a price for each one you picked.' : '';
+  if (err) { if (shown) hide(); return err }
+  const year = paid.reduce((t, x) => t + x[0]*x[1], 0), real = year/12, gap = real - guess, top = Math.max(real, guess);
+  const close = Math.abs(gap) <= real*.05;
+  const line = close ? 'Spot on. You know your subscriptions.' : gap > 0 ? `You pay ${cash(gap)} more than you guessed` : `You pay ${cash(-gap)} less than you guessed`;
+  $('gh').textContent = line; $('gy').textContent = `That’s ${cash(year)} every year on ${have.length} subscription${have.length > 1 ? 's' : ''}.`;
+  $('g1').textContent = cash(guess); $('g2').textContent = cash(real);
+  $('gw').hidden = true; $('gd').hidden = false; shown = true;
+  $('w1').style.width = guess/top*100 + '%'; $('w2').style.width = real/top*100 + '%';
+  card(guess, real, close ? 'I got it spot on' : gap > 0 ? 'I guessed too low' : 'I guessed too high'); return '' };
+$('gf').onsubmit = e => { e.preventDefault(); const m = reveal(); $('gerr').textContent = m;
+  if (!m) { $('gr').focus({preventScroll:true}); $('gr').scrollIntoView({block:'nearest'}) } };
+$('gf').oninput = () => { $('gerr').textContent = ''; if (shown) reveal() };
+
+const card = async (guess, real, title) => {
+  const me = ++turn; pic = null; const F = 'Gabarito, sans-serif';
+  try { await Promise.all([document.fonts.load('800 90px Gabarito'), document.fonts.load('600 40px Figtree')]) } catch {}
+  const c = document.createElement('canvas'); c.width = c.height = 1080; const x = c.getContext('2d');
+  const say = (t, X, Y, font, col, max) => { x.font = font; x.fillStyle = col; x.fillText(t, X, Y, max) };
+  x.fillStyle = '#FFD63D'; x.fillRect(0, 0, 1080, 1080);
+  x.fillStyle = '#FF7A5C'; x.beginPath(); x.arc(960, 1040, 370, 0, 7); x.fill();
+  x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#fff'; x.lineWidth = 110; x.beginPath(); x.moveTo(730, 960); x.lineTo(860, 1075); x.lineTo(1110, 780); x.stroke();
+  say(title, 80, 190, '800 104px ' + F, '#16161A', 920);
+  const top = Math.max(guess, real), bar = (y, l, v, col) => { say(l, 80, y, '600 40px Figtree, sans-serif', '#16161A');
+    x.fillStyle = col; x.beginPath(); x.rect(80, y + 26, Math.max(12, 920*v/top), 58); x.fill(); say(cash(v) + ' a month', 80, y + 172, '800 84px ' + F, '#16161A', 920) };
+  bar(320, 'What I guessed', guess, '#fff'); bar(590, 'What I really pay', real, '#16161A');
+  x.fillStyle = '#16161A'; x.beginPath(); x.rect(80, 900, 90, 90); x.fill();
+  x.strokeStyle = '#FFD63D'; x.lineWidth = 11; x.beginPath(); x.moveTo(105, 947); x.lineTo(119, 961); x.lineTo(147, 931); x.stroke();
+  say('SubTick', 192, 942, '800 48px ' + F, '#16161A'); say('How close can you get?', 192, 986, '600 32px Figtree, sans-serif', '#16161A');
+  if (me !== turn) return;
+  $('gi').src = c.toDataURL('image/png');
+  c.toBlob(b => { if (me === turn) pic = new File([b], 'my-subtick-result.png', {type:'image/png'}) }) };
+$('gs').onclick = async () => {
+  if (!pic) return;
+  const site = 'https://sivaprasad5317.github.io/subtick/', d = {files:[pic], text:'I guessed what I spend on subscriptions. How close can you get? ' + site + '#guess'};
+  if (navigator.canShare?.(d)) { try { await navigator.share(d); return } catch (e) { if (e.name === 'AbortError') return } }
+  const u = URL.createObjectURL(pic), a = Object.assign(document.createElement('a'), {href:u, download:pic.name}); a.click(); setTimeout(() => URL.revokeObjectURL(u), 9000);
+  $('gn').textContent = 'Your browser should be saving the picture now. If nothing happens, press and hold the picture (or right-click it) to save it.' };
 
 const bill = y => { $('by').setAttribute('aria-pressed', y); $('bm').setAttribute('aria-pressed', !y);
   $('amt').textContent = y ? '₹899' : '₹99'; $('per').textContent = y ? 'a year' : 'a month';
