@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SubTick subscription tracker</title>
-<meta name="claude:search" content="Product website for SubTick, an Android subscription tracker. Visitors see each feature illustrated, switch sample subscriptions on and off to see monthly, yearly and daily cost, compare Free and Premium, and read common questions. Bright yellow, coral, lilac and sky colour bands with phone illustrations. An app landing page or launch page.">
+<meta name="claude:search" content="Product website for SubTick, an Android subscription tracker. Visitors see each feature illustrated, switch sample subscriptions on and off to see monthly, yearly and daily cost, compare Free and Premium, and read common questions. The first screen plays a four-step animated phone demo that can be paused. Bright yellow, coral, lilac and sky colour bands. An app landing page or launch page.">
 <meta name="description" content="SubTick keeps every subscription in one place on Android, reminds you before each renewal, and shows what they cost per month and per year.">
 <meta name="theme-color" content="#FFD63D">
 <meta property="og:type" content="website">
@@ -126,9 +126,51 @@ footer{background:var(--ink);color:#fff;padding:36px max(5vw,18px)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 
+/* phone demo */
+.hero .stage{height:570px}
+.scene{position:absolute;inset:0;padding:46px 18px 18px;background:#fff;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .35s,transform .35s,visibility .35s}
+.scene.on{opacity:1;visibility:visible;transform:none}
+.scr::before{z-index:3}
+.scene h4{font:700 22px/1.3 Gabarito,sans-serif;margin:0 0 14px}
+.fld{display:block;color:var(--soft);font-weight:600;margin-top:14px}
+.box{display:flex;align-items:center;gap:9px;border:2px solid var(--line);border-radius:14px;padding:0 13px;height:48px;font-size:16px;font-weight:600;color:var(--ink);margin-top:5px;transition:border-color .2s}
+.box svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.box.f{border-color:var(--ink)}.box.f span::after{content:"";display:inline-block;width:2px;height:18px;background:var(--coral);vertical-align:-3px;margin-left:2px}
+.chips{display:flex;gap:6px;margin-top:6px}.chips span{flex:1;text-align:center;background:#f0f0f5;border-radius:11px;padding:10px 0;font-size:13px;font-weight:700;transition:background .2s}
+.chips .on{background:var(--sun)}
+.save{background:var(--ink);color:#fff;border-radius:15px;text-align:center;font-weight:700;font-size:16px;padding:14px;margin-top:20px}
+#hits .row{border-radius:14px;padding:9px 8px;margin:0 -8px;transition:background .2s,opacity .25s}
+#hits .off{display:none}#hits .hit{background:#fff3bf}
+.tap{position:relative}.tap::after{content:"";position:absolute;right:26px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#ff7a5cb0;border:3px solid #fff;animation:tap .6s ease-out both}
+@keyframes tap{from{transform:scale(1.9);opacity:0}55%{transform:scale(.85);opacity:1}to{transform:scale(1);opacity:.9}}
+#ups .row:first-child{border-radius:14px;transition:opacity .4s,max-height .45s,padding .45s,background .5s;max-height:62px;overflow:hidden}
+#ups.less .row:first-child{max-height:0;padding-block:0;opacity:0}
+#ups.fresh .row:first-child{background:#fff3bf}
+.lock{background:var(--lilac);text-align:center;padding-top:74px;font-size:16px;font-weight:600}
+.lock strong{display:block;font:800 78px/1 Gabarito,sans-serif}
+.stage .t1{left:-64px;top:262px;bottom:auto;width:340px;padding:18px 20px 18px 18px;font-size:18px;opacity:0;visibility:hidden;transform:translateY(-60px) scale(.7) rotate(-4deg);animation:none;transition:opacity .25s,transform .5s cubic-bezier(.2,1.5,.4,1),visibility .25s}
+.stage .t1.on{opacity:1;visibility:visible;transform:rotate(-4deg)}
+.how{background:var(--ink);color:#fff;margin-inline:calc(-1*max(5vw,18px));padding:14px max(5vw,18px);position:relative;z-index:3}
+.how .in{display:flex;gap:14px;align-items:center}
+.how ol{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.how button{font:600 16px/1.3 Figtree,sans-serif;color:#fff;background:none;border:0;cursor:pointer;text-align:left}
+.how li button{width:100%;min-height:52px;padding:0 0 4px;display:grid;gap:10px;align-content:center;color:#c9c9d2}
+.how li button:hover,.how [aria-current]{color:#fff!important}
+.how i{display:block;height:6px;border-radius:3px;background:#46464f;overflow:hidden}
+.how i::before{content:"";display:block;height:100%;background:var(--sun);transform:scaleX(0);transform-origin:left}
+.how [aria-current] i::before{transform:none}
+.how .run [aria-current] i::before{animation:fill var(--t) linear both}
+@keyframes fill{from{transform:scaleX(0)}}
+#pp{width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;flex:none;padding:0}
+#pp svg{width:22px;height:22px;fill:currentColor}
+.how :focus-visible{outline-color:var(--sun)}
+
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.t1{left:-16px;top:auto;bottom:18px}}
 @media(max-width:820px){nav .lnk{display:none}.two,.hero .two,.plans,.faq{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:8px}.stage{height:520px}}
 @media(max-width:480px){nav .cta{font-size:14px;padding:10px 13px}.logo{font-size:22px}.picks,.p .ticks{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.phone{width:290px}.t1{left:-6px;width:236px}.stage>svg{width:680px}}
+@media(max-width:820px){.hero .stage{height:510px}}
+@media(max-width:600px){.stage .t1{left:-14px;top:236px;width:312px;font-size:16px;padding:15px}.how ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.how button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.scene,.stage .t1,#ups .row:first-child{transition:none}.tap::after{animation:none}}
 @media(prefers-reduced-motion:no-preference){.t1{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:rotate(-3deg) translateY(-10px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -167,14 +209,23 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 <span data-cta="Get SubTick on Google Play|Coming soon to Google Play"></span>
 <p class="note">Free for up to 10 subscriptions. App illustrations on this page use sample data.</p>
 </div>
-<div class="stage" role="img" aria-label="Illustration of the SubTick home screen: 3,810 rupees a month across six subscriptions, with the next renewals listed">
+<div class="stage" role="img" aria-label="Animated illustration of SubTick: searching for a subscription, adding its price and renewal date, the monthly total going up to 3,810 rupees, and a reminder two days before it renews">
 <svg viewBox="0 0 860 720" aria-hidden="true"><circle cx="470" cy="400" r="330" fill="#FF7A5C"/><path d="M120 420L355 640 800 130" fill="none" stroke="#fff" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="phone" aria-hidden="true"><div class="scr">
+<div class="scene" id="c0"><h4>Add subscription</h4><div class="box f"><svg viewBox="0 0 24 24"><use href="#search"/></svg><span id="q"></span></div><div id="hits" style="margin-top:12px"></div></div>
+<div class="scene" id="c1"><h4>Add subscription</h4><div class="row" id="picked"></div>
+<span class="fld">Amount</span><div class="box" id="ab"><span id="a">₹</span></div>
+<span class="fld">Billing cycle</span><div class="chips"><span>Weekly</span><span id="mo">Monthly</span><span>Yearly</span></div>
+<span class="fld">Next renewal</span><div class="box" id="rb"><span id="rd">Pick a date</span></div>
+<div class="save" id="sv">Save</div></div>
+<div class="scene on" id="c2">
 <b style="font:700 22px Gabarito,sans-serif">Good morning</b>
-<div class="tot">Monthly spend<strong>₹3,810</strong><div><span>₹45,716 a year</span><span>6 active</span></div></div>
-<b style="font-size:16px">Upcoming renewals</b><div id="ups"></div></div></div>
-<div class="toast t1" aria-hidden="true"><i class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24"><use href="#bell"/></svg></i><span><b>Movie streaming</b>Renews in 2 days for ₹499</span></div>
-</div></div></header>
+<div class="tot">Monthly spend<strong id="ht">₹3,810</strong><div><span id="hy">₹45,716 a year</span><span id="hn">6 active</span></div></div>
+<b style="font-size:16px">Upcoming renewals</b><div id="ups"></div></div>
+<div class="scene lock" id="c3"><strong>9:00</strong>Good morning</div></div></div>
+<div class="toast t1" id="ping" aria-hidden="true"><i class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24"><use href="#bell"/></svg></i><span><b>Movie streaming</b>Renews in 2 days for ₹499</span></div>
+</div></div>
+<div class="how" role="group" aria-label="How SubTick works"><div class="in"><button id="pp" aria-label="Pause demo"></button><ol id="steps"></ol></div></div></header>
 
 <main>
 <section class="band" id="features"><div class="in">
@@ -272,6 +323,42 @@ const subs = [
 const when = ['in 2 days','in 5 days','in 9 days','in 3 days','in 12 days','in 20 days'];
 $('ups').innerHTML = [0,3,1,2,4,5].map(i => { const s = subs[i];
   return `<div class="row">${tile(s[1],s[2])}<span>${s[0]}<small>${when[i]}</small></span><b>${rs(s[3])}</b></div>` }).join('');
+
+// Phone demo. Each step is a reset, then a list of [milliseconds, action].
+$('hits').innerHTML = [['Movie streaming','film','#FF7A5C'],['Movie rentals','play','#C3B1FF'],['Music','music','#7BE5BD'],['Gym','gym','#7DD3FF'],['Cloud storage','cloud','#FFB3DA']]
+  .map(x => `<div class="row">${tile(x[1],x[2])}<span>${x[0]}</span></div>`).join('');
+$('picked').innerHTML = tile('film','#FF7A5C') + '<span style="font-size:17px">Movie streaming</span>';
+const hits = [...$('hits').children];
+const cls = (id, c, v) => $(id).classList.toggle(c, v);
+const filter = q => { $('q').textContent = q; hits.forEach(h => h.classList.toggle('off', !h.textContent.toLowerCase().startsWith(q.toLowerCase()))) };
+const type = (text, at, gap, put) => [...text].map((_, i) => [at + i*gap, () => put(text.slice(0, i+1))]);
+const totals = (k, n) => { $('ht').textContent = rs((39728 + 5988*k)/12); $('hy').textContent = rs(39728 + 5988*k) + ' a year'; $('hn').textContent = n + ' active' };
+const demo = [
+  ['Find it', 3600, () => { filter(''); hits[0].classList.remove('hit','tap') },
+    [...type('Movie', 700, 210, filter), [2300, () => hits[0].classList.add('hit','tap')]]],
+  ['Add price and date', 4600, () => { $('a').textContent = '₹'; $('rd').textContent = 'Pick a date'; cls('ab','f',1); cls('rb','f',0); cls('mo','on',0); cls('sv','tap',0) },
+    [...type('₹499', 500, 220, t => $('a').textContent = t), [1700, () => { cls('ab','f',0); cls('mo','on',1) }],
+     [2500, () => { cls('rb','f',1); $('rd').textContent = 'In 2 days' }], [3400, () => { cls('rb','f',0); cls('sv','tap',1) }]]],
+  ['See your total', 4400, () => { totals(0, 5); cls('ups','less',1); cls('ups','fresh',0) },
+    [[700, () => { cls('ups','less',0); cls('ups','fresh',1) }], ...Array.from({length:16}, (_, i) => [900 + i*45, () => totals((i+1)/16, 6)]), [3000, () => cls('ups','fresh',0)]]],
+  ['Get reminded in time', 4600, () => cls('ping','on',0), [[800, () => cls('ping','on',1)]]]
+];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let step = 0, playing = !calm, seen = true, timers = [];
+$('steps').innerHTML = demo.map((d, i) => `<li><button id="d${i}" style="--t:${d[1]}ms"><i></i>${d[0]}</button></li>`).join('');
+const face = () => { $('pp').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z'}"/></svg>`;
+  $('pp').setAttribute('aria-label', playing ? 'Pause demo' : 'Play demo'); cls('steps','run',playing) };
+const show = i => { step = i; timers.forEach(clearTimeout); timers = []; cls('ping','on',0);
+  demo.forEach((d, j) => { cls('c'+j,'on',j === i); j === i ? $('d'+j).setAttribute('aria-current','step') : $('d'+j).removeAttribute('aria-current') });
+  demo[i][2]();
+  demo[i][3].forEach(([t, f]) => calm ? f() : timers.push(setTimeout(f, t)));
+  if (playing) timers.push(setTimeout(() => show((i+1) % demo.length), demo[i][1])) };
+demo.forEach((d, i) => $('d'+i).onclick = () => { playing = false; face(); show(i) });
+$('pp').onclick = () => { if (playing) { playing = false; timers.forEach(clearTimeout); demo[step][3].forEach(x => x[1]()) } else { playing = true; show((step+1) % demo.length) } face() };
+const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting === seen) return; seen = e.isIntersecting;
+  if (!playing) return; seen ? show(step) : timers.forEach(clearTimeout) });
+eye.observe(document.querySelector('.stage'));
+face(); show(calm ? 2 : 0);
 
 const on = subs.map(() => true);
 $('picks').innerHTML = subs.map((s,i) => `<button id="s${i}" aria-pressed="true">${tile(s[1],s[2])}<span>${s[0]}<small>${rs(s[3])} ${s[5]}</small></span></button>`).join('');
