@@ -10,9 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="SubTick: smart subscription tracker for Android">
 <meta property="og:description" content="See every subscription in one place and get reminded before it renews.">
-<meta property="og:url" content="https://sivaprasad5317.github.io/subtick/">
+<meta property="og:url" content="https://subtick-app.netlify.app/">
 <meta property="og:site_name" content="SubTick">
-<meta property="og:image" content="https://sivaprasad5317.github.io/subtick/share.png">
+<meta property="og:image" content="https://subtick-app.netlify.app/share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -492,7 +492,7 @@ const card = async (guess, real, title) => {
   c.toBlob(b => { if (me === turn) pic = new File([b], 'my-subtick-result.png', {type:'image/png'}) }) };
 $('gs').onclick = async () => {
   if (!pic) return;
-  const site = 'https://sivaprasad5317.github.io/subtick/', d = {files:[pic], text:'I guessed what I spend on subscriptions. How close can you get? ' + site + '#guess'};
+  const site = 'https://subtick-app.netlify.app/', d = {files:[pic], text:'I guessed what I spend on subscriptions. How close can you get? ' + site + '#guess'};
   if (navigator.canShare?.(d)) { try { await navigator.share(d); return } catch (e) { if (e.name === 'AbortError') return } }
   const u = URL.createObjectURL(pic), a = Object.assign(document.createElement('a'), {href:u, download:pic.name}); a.click(); setTimeout(() => URL.revokeObjectURL(u), 9000);
   $('gn').textContent = 'Your browser should be saving the picture now. If nothing happens, press and hold the picture (or right-click it) to save it.' };
