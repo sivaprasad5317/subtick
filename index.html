@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SubTick subscription tracker</title>
-<meta name="claude:search" content="Product website for SubTick, an Android subscription tracker. Visitors see each feature illustrated, switch sample subscriptions on and off to see monthly, yearly and daily cost, compare Free and Premium, and read common questions. A guess-your-spend game compares a visitor's guess with what they really pay and makes a shareable picture. The first screen plays a four-step animated phone demo that can be paused. Bright yellow, coral, lilac and sky colour bands. An app landing page or launch page.">
+<meta name="claude:search" content="Product website for SubTick, an Android subscription tracker. Visitors see each feature illustrated, switch sample subscriptions on and off to see monthly, yearly and daily cost, compare Free and Premium, and read common questions. A guess-your-spend game compares a visitor's guess with what they really pay and makes a shareable picture. Real app screenshots show the home, subscriptions, analytics and settings screens. The first screen plays a four-step animated phone demo that can be paused. Bright yellow, coral, lilac and sky colour bands. An app landing page or launch page.">
 <meta name="description" content="SubTick keeps every subscription in one place on Android, reminds you before each renewal, and shows what they cost per month and per year.">
 <meta name="theme-color" content="#FFD63D">
 <meta property="og:type" content="website">
@@ -18,7 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SubTick, a subscription tracker for Android, showing a monthly total and upcoming renewals on a phone">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2316161A'/%3E%3Cpath d='M11 21l6.500 6.500L30 14' fill='none' stroke='%23FFD63D' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -46,7 +47,7 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:9;background:var(--sun);padding:12px max(5vw,18px)}
 nav .in{display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:10px;font:800 25px Gabarito,sans-serif;text-decoration:none;margin-right:auto;min-height:44px}
-.logo svg{width:36px;height:36px}
+
 nav .lnk{text-decoration:none;font-weight:600;padding:10px 0}
 nav .lnk:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .cta{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:16px;padding:15px 24px;font-weight:700;font-size:18px;text-decoration:none;width:fit-content}
@@ -63,9 +64,10 @@ nav .cta{padding:10px 18px;font-size:16px;border-radius:12px}
 .scr{height:100%;background:#fff;border-radius:41px;padding:46px 18px 18px;position:relative;font-size:14px;line-height:1.35;overflow:hidden}
 .scr::before{content:"";position:absolute;top:15px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--ink)}
 .scr b{font-weight:700}
-.tot{background:var(--sun);border-radius:22px;padding:16px;margin:12px 0 18px}
-.tot strong{display:block;font:800 40px/1.1 Gabarito,sans-serif}
-.tot div{display:flex;justify-content:space-between;margin-top:12px;font-weight:600}
+.tot{background:radial-gradient(circle at 88% 22%,#31380f 0 74px,transparent 75px),var(--ink);color:#c9c9d2;border-radius:24px;padding:16px;margin:10px 0 16px}
+.tot em{display:inline-block;background:var(--sun);color:var(--ink);border-radius:14px;padding:5px 12px;font:700 13px Figtree,sans-serif;margin-top:8px}.tot strong small{font:600 16px Figtree,sans-serif;color:#a5a5b0}
+.tot strong{display:block;color:#fff;font:800 40px/1.1 Gabarito,sans-serif}
+.tot div{display:flex;justify-content:space-between;margin-top:13px;padding-top:11px;border-top:1px solid #3a3a42;font-size:13px}.tot div b{display:block;color:#fff;font-size:17px}
 .row{display:flex;align-items:center;gap:11px;padding:9px 0}
 .row span{flex:1;font-weight:600}.row small{display:block;font-size:13px;color:var(--soft);font-weight:500}
 .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}
@@ -102,7 +104,7 @@ nav .cta{padding:10px 18px;font-size:16px;border-radius:12px}
 .cats>div{display:grid;gap:6px}
 .cats p{display:flex;justify-content:space-between;font-weight:700;max-width:none}
 .cats .t{height:52px;border-radius:14px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:44px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 32px;margin-top:44px}
 .grid .ic{width:60px;height:60px;border-radius:19px;background:var(--ink);color:var(--sky);margin-bottom:16px}
 .grid .ic svg{width:32px;height:32px}
 .grid p{margin-top:8px}
@@ -133,6 +135,12 @@ details p{padding-bottom:18px}
 footer{background:var(--ink);color:#fff;padding:36px max(5vw,18px)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
+
+/* real screenshots */
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px;list-style:none;padding:0}
+.shots img{display:block;width:100%;height:auto;border:8px solid var(--ink);border-radius:36px;background:#f4f4f7}
+.shots h3{margin:20px 0 6px}
+@media(max-width:820px){.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 12px;scroll-padding-inline:max(5vw,18px)}.shots li{flex:0 0 min(72vw,280px);scroll-snap-align:start}}
 
 /* guess game */
 .game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:start}
@@ -215,7 +223,6 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="mark"><rect width="40" height="40" rx="11" fill="#16161A"/><path d="M11 21l6.500 6.500L30 14" fill="none" stroke="#FFD63D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <g id="film"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z" fill="currentColor"/></g>
 <g id="music"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/></g>
@@ -229,13 +236,15 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 <path id="coin" d="M8 7h8M8 11h8M9 7c6 0 6 7 0 7h-1l6 5"/>
 <path id="undo" d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 11h-3"/>
 <g id="sync"><rect x="3" y="4" width="8" height="15" rx="2"/><rect x="14" y="8" width="7" height="12" rx="2"/></g>
+<path id="moon" d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>
+<path id="chat" d="M4 5h16v11H11l-5 4v-4H4zM8 9.500h8M8 12.500h5"/>
 <path id="save" d="M12 3v11M7 10l5 5 5-5M4 17v3h16v-3"/>
 <path id="file" d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/>
 <path id="play" d="M6 4l14 8-14 8z" fill="currentColor"/>
 </g></defs></svg>
 
 <nav aria-label="Main"><div class="in">
-<a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>SubTick</a>
+<a class="logo" href="#top"><img id="logo" src="data:image/png;base64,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" width="42" height="42" alt="">SubTick</a>
 <a class="lnk" href="#features">Features</a><a class="lnk" href="#plans">Pricing</a><a class="lnk" href="#privacy">Privacy</a><a class="lnk" href="#faq">Questions</a>
 <span data-cta="Get the app|Coming soon"></span>
 </div></nav>
@@ -245,7 +254,7 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 <h1>Know about every renewal before it charges you</h1>
 <p>SubTick is a smart subscription tracker for Android. Keep every subscription in one place, get reminded before each one renews, and see what they add up to.</p>
 <span data-cta="Get SubTick on Google Play|Coming soon to Google Play"></span>
-<p class="note">Free for up to 10 subscriptions. App illustrations on this page use sample data.</p>
+<p class="note">Free for up to 10 subscriptions. The demo is an illustration with sample data.</p>
 </div>
 <div class="stage" role="img" aria-label="Animated illustration of SubTick: searching for a subscription, adding its price and renewal date, the monthly total going up to 3,810 rupees, and a reminder two days before it renews">
 <svg viewBox="0 0 860 720" aria-hidden="true"><circle cx="470" cy="400" r="330" fill="#FF7A5C"/><path d="M120 420L355 640 800 130" fill="none" stroke="#fff" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -257,8 +266,8 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 <span class="fld">Next renewal</span><div class="box" id="rb"><span id="rd">Pick a date</span></div>
 <div class="save" id="sv">Save</div></div>
 <div class="scene on" id="c2">
-<b style="font:700 22px Gabarito,sans-serif">Good morning</b>
-<div class="tot">Monthly spend<strong id="ht">₹3,810</strong><div><span id="hy">₹45,716 a year</span><span id="hn">6 active</span></div></div>
+<small style="font-size:13px;color:var(--soft)">Good morning</small><br><b style="font:700 22px/1.2 Gabarito,sans-serif">Your subscriptions</b>
+<div class="tot">Total monthly spend<strong><span id="ht">₹3,810</span> <small>/mo</small></strong><em id="hy">₹45,716 projected this year</em><div><span><b id="hn">6</b>Active subs</span><span><b id="hv">₹635</b>Avg / sub</span><span><b id="hd" style="color:var(--sun)">3</b>Due in 7d</span></div></div>
 <b style="font-size:16px">Upcoming renewals</b><div id="ups"></div></div>
 <div class="scene lock" id="c3"><strong>9:00</strong>Good morning</div></div></div>
 <div class="toast t1" id="ping" aria-hidden="true"><i class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24"><use href="#bell"/></svg></i><span><b>Movie streaming</b>Renews in 2 days for ₹499</span></div>
@@ -266,6 +275,14 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 <div class="how" role="group" aria-label="How SubTick works"><div class="in"><button id="pp" aria-label="Pause demo"></button><ol id="steps"></ol></div></div></header>
 
 <main>
+<section class="band" id="screens"><div class="in"><h2>See inside the app</h2>
+<ul class="shots" tabindex="0" aria-label="App screenshots">
+<li><img src="img/home.webp" width="640" height="1307" loading="lazy" alt="Home screen with total monthly spend, yearly projection and upcoming renewals"><h3>Home</h3><p>What you spend, and what renews next.</p></li>
+<li><img src="img/subscriptions.webp" width="640" height="1307" loading="lazy" alt="Subscriptions screen with search, category filters and a list of services with prices and renewal dates"><h3>Subscriptions</h3><p>Search, filter by category and check every renewal date.</p></li>
+<li><img src="img/analytics.webp" width="640" height="1307" loading="lazy" alt="Analytics screen with monthly, yearly and per-day totals and a billing cycle chart"><h3>Analytics</h3><p>Monthly, yearly and per-day cost, split by billing cycle.</p></li>
+<li><img src="img/settings.webp" width="640" height="1307" loading="lazy" alt="Settings screen with notifications, home currency, backup, restore and export"><h3>Settings</h3><p>Reminders, home currency, backup and export.</p></li>
+</ul></div></section>
+
 <section class="band" id="guess" style="background:#FFB3DA"><div class="in">
 <div class="copy"><h2>Guess what you spend on subscriptions</h2>
 <p>Make a guess, add what you really pay, and see how close you were. Nothing you enter leaves this page.</p></div>
@@ -335,14 +352,14 @@ footer a:not(.logo){padding:10px 0;text-underline-offset:4px}
 
 <section class="band" id="faq"><div class="in faq"><h2>Questions people ask</h2><div>
 <details open><summary>Can SubTick cancel a subscription for me?</summary><p>No. It reminds you in time, and you cancel with the service itself. Then mark it cancelled in SubTick so your totals stay right.</p></details>
-<details><summary>Does it find my subscriptions automatically?</summary><p>No. SubTick doesn’t read your SMS, email or bank account. Search the built-in catalogue or type your own, then add the amount and renewal date.</p></details>
+<details><summary>Does it find my subscriptions automatically?</summary><p>No. SubTick doesn’t read your SMS, email or bank account. Pick from 130+ popular services or type your own, then add the amount and renewal date.</p></details>
 <details><summary>What happens after 10 subscriptions?</summary><p>The free plan holds 10. Adding an eleventh shows the option to upgrade to Premium, which has no limit.</p></details>
 <details><summary>Do I need an account?</summary><p>Yes. Sign up with an email address or with Google. Your subscriptions are saved to that account and sync across your devices.</p></details>
 <details><summary>How do I cancel Premium?</summary><p>In your Google Play subscription settings, at least 24 hours before it renews.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>SubTick is an Android app. There’s no iPhone version at the moment.</p></details>
 </div></div></section>
 
-<section class="band end"><div class="in"><svg width="96" height="96" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg><h2>Put all your subscriptions in one place</h2><span data-cta="Get SubTick on Google Play|Coming soon to Google Play"></span></div></section>
+<section class="band end"><div class="in"><img src="img/icon.png" width="120" height="120" alt="SubTick app icon" style="border-radius:28px;box-shadow:8px 8px 0 #0000001f"><h2>Put all your subscriptions in one place</h2><span data-cta="Get SubTick on Google Play|Coming soon to Google Play"></span></div></section>
 </main>
 
 <footer><div class="in"><a class="logo" href="#top">SubTick</a>
@@ -386,7 +403,7 @@ const hits = [...$('hits').children];
 const cls = (id, c, v) => $(id).classList.toggle(c, v);
 const filter = q => { $('q').textContent = q; hits.forEach(h => h.classList.toggle('off', !h.textContent.toLowerCase().startsWith(q.toLowerCase()))) };
 const type = (text, at, gap, put) => [...text].map((_, i) => [at + i*gap, () => put(text.slice(0, i+1))]);
-const totals = (k, n) => { $('ht').textContent = rs((39728 + 5988*k)/12); $('hy').textContent = rs(39728 + 5988*k) + ' a year'; $('hn').textContent = n + ' active' };
+const totals = (k, n) => { $('ht').textContent = rs((39728 + 5988*k)/12); $('hy').textContent = rs(39728 + 5988*k) + ' projected this year'; $('hn').textContent = n; $('hv').textContent = rs((39728 + 5988*k)/12/n); $('hd').textContent = n - 3 };
 const demo = [
   ['Find it', 3600, () => { filter(''); hits[0].classList.remove('hit','tap') },
     [...type('Movie', 700, 210, filter), [2300, () => hits[0].classList.add('hit','tap')]]],
@@ -432,12 +449,14 @@ $('cats').innerHTML = [['Health',32,'#7DD3FF'],['Food',28,'#FFD63D'],['Work',24,
   .map(([n,p,c]) => `<div><p><span>${n}</span><span>${p}%</span></p><div class="t" style="width:${p/32*100}%;background:${c}"></div></div>`).join('');
 
 $('grid').innerHTML = [
-  ['search','Add in seconds','Search the catalogue and the name fills itself in, or type your own.'],
-  ['cycle','Any billing cycle','Weekly, monthly, yearly, or a custom cycle you set.'],
+  ['search','Add in seconds','Pick from 130+ popular services with logos ready, or type your own.'],
+  ['cycle','Any billing cycle','Weekly, monthly, quarterly, yearly, or a custom cycle you set.'],
   ['coin','Your home currency','Track in different currencies and pick the one your totals appear in.'],
   ['pen','Easy to keep tidy','Tap to edit, swipe left to delete. Add notes and categories.'],
   ['undo','Cancelled isn’t gone','Cancelled trials stay listed, ready to renew with one tap.'],
   ['sync','Sign in and sync','Use email or Google. Your list follows your account.'],
+  ['moon','Dark and light themes','Use whichever is easier on your eyes.'],
+  ['chat','Send feedback','Tell us what to fix or add, straight from the app.'],
   ['save','Backup and restore','Save a full copy wherever you like and bring it back later.',1],
   ['file','Export your data','Share your list as a CSV spreadsheet or plain text.',1]
 ].map(([i,h,t,p]) => `<div><i class="ic">${ico(i)}</i><h3>${h}${p?' <span class="tag">Premium</span>':''}</h3><p>${t}</p></div>`).join('');
@@ -484,8 +503,7 @@ const card = async (guess, real, title) => {
   const top = Math.max(guess, real), bar = (y, l, v, col) => { say(l, 80, y, '600 40px Figtree, sans-serif', '#16161A');
     x.fillStyle = col; x.beginPath(); x.rect(80, y + 26, Math.max(12, 920*v/top), 58); x.fill(); say(cash(v) + ' a month', 80, y + 172, '800 84px ' + F, '#16161A', 920) };
   bar(320, 'What I guessed', guess, '#fff'); bar(590, 'What I really pay', real, '#16161A');
-  x.fillStyle = '#16161A'; x.beginPath(); x.rect(80, 900, 90, 90); x.fill();
-  x.strokeStyle = '#FFD63D'; x.lineWidth = 11; x.beginPath(); x.moveTo(105, 947); x.lineTo(119, 961); x.lineTo(147, 931); x.stroke();
+  x.drawImage($('logo'), 68, 888, 112, 112);
   say('SubTick', 192, 942, '800 48px ' + F, '#16161A'); say('How close can you get?', 192, 986, '600 32px Figtree, sans-serif', '#16161A');
   if (me !== turn) return;
   $('gi').src = c.toDataURL('image/png');
